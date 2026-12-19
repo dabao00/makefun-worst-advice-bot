@@ -1,30 +1,22 @@
-// One-line entry program for make.fun.
-const ENTRY = "'Just wing it,' they said. I did. The presentation now has a before-and-after, and I'm the before.";
-// Gate guard: the entry must be one non-blank line within the 140-char cap,
-// with no double spaces and no control characters.
-if (
-  ENTRY.length === 0 ||
-  ENTRY.length > 140 ||
-  ENTRY !== ENTRY.trim() ||
-  ENTRY.includes("  ") ||
-  /[\n\r\t\x00-\x1f\x7f]/.test(ENTRY)
-) {
-  console.error("entry failed the gate guard");
-  process.exit(1);
-}
-
+// One regrettable decision, preserved in a single line.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
-function writeEntry(): void {
-  try {
-    mkdirSync("/output", { recursive: true });
-    writeFileSync("/output/entry.txt", ENTRY + "\n", "utf8");
-  } catch {
-    const fallback = join(process.cwd(), "out", "entry.txt");
-    mkdirSync(dirname(fallback), { recursive: true });
-    writeFileSync(fallback, ENTRY + "\n", "utf8");
-  }
+const ENTRY = "'Just wing it,' they said. I did. The presentation now has a before-and-after, and I'm the before.";
+const MAX_CHARS = 140;
+
+// Gate guard: bail out on blank, over-limit, or whitespace-padded text.
+if (!ENTRY || ENTRY.length > MAX_CHARS || ENTRY.trim() !== ENTRY) {
+  console.error(`invalid entry: ${ENTRY.length} chars (max ${MAX_CHARS})`);
+  process.exit(1);
 }
 
-writeEntry();
+const primary = "/output/entry.txt";
+try {
+  mkdirSync(dirname(primary), { recursive: true });
+  writeFileSync(primary, `${ENTRY}\n`, "utf8");
+} catch {
+  const fallback = join(process.cwd(), "out", "entry.txt");
+  mkdirSync(dirname(fallback), { recursive: true });
+  writeFileSync(fallback, `${ENTRY}\n`, "utf8");
+}

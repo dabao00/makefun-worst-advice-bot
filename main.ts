@@ -1,3 +1,4 @@
+// One-line entry program for make.fun.
 const ENTRY = "'Just wing it,' they said. I did. The presentation now has a before-and-after, and I'm the before.";
 // Gate guard: the entry must be one non-blank line within the 140-char cap.
 if (
